@@ -1,4 +1,4 @@
-# Atelier — Alpha 0.3
+# Atelier — Alpha 0.4
 
 **Application connectée :** https://atelier-mu-three.vercel.app
 
@@ -17,6 +17,12 @@ Application web statique responsive. Lancer `python3 -m http.server 8000` depuis
 - Créneaux d’une heure, réservation atomique et agenda partagé. Realtime sur les trois tables d’activité ; actualisation manuelle en secours.
 - Demandes de devis Essentiel/Premium, stockage privé des photos et vidéos (5 par formulaire, 50 Mo par fichier au niveau du bucket), accès limité aux deux parties.
 - Administration : statistiques agrégées, validation, suspension et attribution manuelle des offres de test.
+
+## Historique partagé
+
+Dans Mon espace > Mon historique, les particuliers et artisans retrouvent leurs demandes, rendez-vous et chantiers. Les filtres séparent les éléments en cours des éléments clôturés ou passés, avec pagination. L’artisan peut créer un chantier depuis un rendez-vous ou une demande acceptée, définir une date et modifier son état. Le particulier peut consulter son chantier, mais ne peut pas modifier son statut. Les références sources sont uniques ; les noms historiques restent disponibles même si un profil est dépublié. Les changements de chantier sont diffusés via Supabase Realtime.
+
+La migration 202612160003_atelier_v04_history.sql est déjà appliquée. Les statuts et dernières dates sont conservés ; ce module n’est pas encore un journal d’audit de chaque changement ni une gestion financière.
 
 ## Configuration avant la recette
 
