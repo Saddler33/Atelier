@@ -1,4 +1,4 @@
-# Atelier — Alpha 0.13
+# Atelier — Alpha 0.15
 
 **Application connectée :** https://atelier-mu-three.vercel.app
 
@@ -115,3 +115,7 @@ Les migrations dans `supabase/migrations/` sont déjà appliquées au projet Ate
 ## Limites de l’alpha
 
 Les fonctions financières historiques sont conservées dans /demo.html, sans lien avec les comptes réels. Pas de paiement, de vérification automatique SIRET, d’annulation/replanification de RDV, de modération antivirus, d’OCR, de facturation légale ou de notifications transactionnelles dédiées. Le quota de cinq fichiers est contrôlé par le formulaire, pas par un quota serveur. L’adresse de confirmation et les parcours multi-utilisateurs doivent être testés dans un navigateur. Aucun document réel sensible avant validation complète et conformité RGPD.
+
+## Navigation et identifiants — v0.15
+
+Accès au compte par une icône en haut à droite sur tous les écrans, suppression du tab Profil en bas (quatre onglets conservés). Rubrique Identité et Connexion, e-mail issu de Supabase Auth et statut réel de confirmation, mot de passe toujours masqué. Modification e-mail et mot de passe via Auth, avec vérification applicative du mot de passe actuel dans un client temporaire sans persistance, puis fermeture de sa session locale. Confirmation du nouveau mot de passe, minimum 12 caractères, support du nonce de réauthentification si exigé par Auth. Les confirmations e-mail et règles de sécurité serveur dépendent des paramètres Supabase ; vérifier Secure email change, réauthentification, notifications de sécurité, SMTP, URL autorisées et protection des mots de passe compromis avant commercialisation. Le contrôle applicatif du mot de passe actuel ne remplace pas une politique serveur. Aucun ajout Mes proches. Démo artisan harmonisée sans collecte d’identifiants. Tests de syntaxe et vérification simulée du mot de passe actuel, de l’identité et du niveau MFA réussis ; parcours Auth réel à tester sur un compte de test.
