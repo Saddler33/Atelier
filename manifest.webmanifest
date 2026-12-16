@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "Atelier — Les artisans près de vous",
+  "short_name": "Atelier",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f7f3",
+  "theme_color": "#153d39",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "/atelier-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
