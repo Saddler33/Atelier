@@ -1,4 +1,4 @@
-# Atelier — Alpha 0.4
+# Atelier — Alpha 0.5
 
 **Application connectée :** https://atelier-mu-three.vercel.app
 
@@ -23,6 +23,16 @@ Application web statique responsive. Lancer `python3 -m http.server 8000` depuis
 Dans Mon espace > Mon historique, les particuliers et artisans retrouvent leurs demandes, rendez-vous et chantiers. Les filtres séparent les éléments en cours des éléments clôturés ou passés, avec pagination. L’artisan peut créer un chantier depuis un rendez-vous ou une demande acceptée, définir une date et modifier son état. Le particulier peut consulter son chantier, mais ne peut pas modifier son statut. Les références sources sont uniques ; les noms historiques restent disponibles même si un profil est dépublié. Les changements de chantier sont diffusés via Supabase Realtime.
 
 La migration 202612160003_atelier_v04_history.sql est déjà appliquée. Les statuts et dernières dates sont conservés ; ce module n’est pas encore un journal d’audit de chaque changement ni une gestion financière.
+
+## Dossiers de chantier — v0.5
+
+Depuis Mon historique > Chantiers > Ouvrir le dossier, l’artisan peut rattacher les références de devis, factures clients et fournisseurs, déposer des PDF ou photos (20 Mo maximum) selon sa formule, saisir ses fournitures, heures et autres frais directs, et consulter les indicateurs calculés en SQL. Le particulier ne voit que les documents commerciaux explicitement partagés. Toutes les données financières internes sont protégées par RLS ; l’administration ne bénéficie pas d’un accès automatique à ces données.
+
+Les montants des factures émises ou payées déterminent le CA facturé ; les factures marquées payées déterminent les encaissements déclarés. Les devis et brouillons ne sont pas du CA. Les coûts directs sont les factures fournisseurs enregistrées ou payées, les fournitures non déjà comprises dans ces factures, la main-d’œuvre et les autres frais. Marge directe = CA facturé HT moins coûts directs, hors frais généraux, impôts et cotisations non saisis. Les factures multi-chantiers doivent être ventilées manuellement : aucun contrôle global des doubles affectations. Aucun rapprochement bancaire, paiement partiel, avoir ou génération de facture réglementaire ; import de documents existants et saisie manuelle, pas d’OCR.
+
+Toutes les formules peuvent suivre les coûts et les montants facturés. Premium permet le stockage et le partage des documents commerciaux ; les factures fournisseurs peuvent être importées par tous. Un fichier transféré ne peut pas être remplacé ; le transfert peut être réessayé en cas d’échec. Retirer le partage révoque l’accès futur, pas les copies déjà téléchargées.
+
+La migration 202612160004_atelier_v05_job_folders.sql est déjà appliquée. Les tests SQL avec données temporaires ont vérifié les totaux et permissions, mais l’import réel de fichiers et le parcours multi-utilisateurs sur navigateur restent à tester.
 
 ## Configuration avant la recette
 
