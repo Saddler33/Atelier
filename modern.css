@@ -31,3 +31,6 @@
 .atelier-modern #publicReviews{border-top:1px solid #e1e8e1;padding-top:16px}
 .atelier-modern details summary{cursor:pointer;color:#15584c;font-weight:650;padding:8px 0}
 @media(max-width:380px){.atelier-modern .wrench-rating{gap:2px}.atelier-modern .review-wrench{width:17px;height:17px}.atelier-modern .review-stars .review-wrench{width:24px;height:24px}}
+
+/* v0.12 — confidential conduct reports */
+.atelier-modern .report-button{color:#8e3f36;border-color:#e4c9c4;background:#fff;min-height:44px}.atelier-modern .report-button:hover{background:#fbf0ed}.atelier-modern #conductForm textarea,.atelier-modern #conductAction textarea{min-height:120px;resize:vertical}.atelier-modern #conductForm select{max-width:100%;width:100%;text-overflow:ellipsis}.atelier-modern #conductForm .notice{font-size:13px;line-height:1.5}.atelier-modern #conductForm .check{display:flex;align-items:flex-start;gap:8px}.atelier-modern #conductForm .check input{flex-shrink:0}.atelier-modern [data-conduct-queue]{white-space:nowrap}
