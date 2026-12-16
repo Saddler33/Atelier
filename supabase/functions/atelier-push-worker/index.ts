@@ -23,7 +23,7 @@ Deno.serve(async(req)=>{
    await response.body?.cancel();
   }
  }catch{result="retry";}
- const finish=await db.rpc("atelier_push_finish",{p_token:token,p_id:d.id,p_lease:d.lease,p_result:result});
+ const finish=await db.rpc("atelier_push_finish",{p_token:data.finishToken,p_id:d.id,p_lease:d.lease,p_result:result});
  if(result==="sent"&&!finish.error)sent++;else failed++;
  }));
  return reply(200,{processed:deliveries.length,sent,failed});
