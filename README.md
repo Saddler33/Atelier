@@ -1,4 +1,4 @@
-# Atelier — Alpha 0.6
+# Atelier — Alpha 0.7
 
 **Application connectée :** https://atelier-mu-three.vercel.app
 
@@ -47,6 +47,16 @@ Dans Google Cloud / Google Auth Platform, activer Gmail API, créer un client OA
 Docs Google : https://developers.google.com/workspace/gmail/api/guides/drafts et https://developers.google.com/workspace/gmail/api/quickstart/js.
 
 La migration 202612160005_atelier_v06_document_mail.sql est déjà appliquée. Les tests SQL et MIME sont réussis ; le comportement réel des logiciels de messagerie, le partage mobile et le parcours Gmail OAuth doivent être validés en navigateur.
+
+## Notifications — v0.7
+
+Disponibles pour les particuliers et artisans, sans restriction d'abonnement. La cloche affiche les notifications persistantes non lues. Les événements sont créés par la base lors d'une réservation, d'une nouvelle demande, d'un changement d'état, d'une création/modification de chantier, d'un partage/modification de document commercial ou d'une modification administrative du profil professionnel. Les messages ne contiennent ni coordonnées privées, ni prix, ni pièces jointes. Le centre permet de marquer les messages comme lus et de retrouver son historique.
+
+Push Web : installer Atelier sur l'écran d'accueil sur iOS/iPadOS 16.4 ou ultérieur, puis ouvrir Notifications et autoriser les alertes ; sur Android, utiliser un navigateur compatible. Le consentement est individuel par appareil. Un bouton de test est disponible après activation ; la déconnexion désabonne l'appareil. Les notifications internes restent disponibles sans autorisation push. Les réglages du système, la connexion et les navigateurs peuvent retarder ou bloquer la livraison.
+
+Infrastructure : manifest, service worker, RLS sur les notifications et abonnements push, file privée de livraison, Edge Function atelier-push-worker (npm:web-push@3.6.7), clés VAPID stockées via Vault, appels pg_net avec défis à usage unique et tâche cron de réessai chaque minute. Les abonnements expirés sont supprimés. Les messages utilisent un identifiant de notification pour limiter les doublons. Ne pas exposer les clés privées ou jetons de travail. Les migrations v0.7 et v0.7 disposable challenge sont déjà appliquées sur Atelier.
+
+Les tests SQL de routage, cloisonnement, lecture et mise en file sont réussis. Une réception réelle sur téléphone doit être validée par l'utilisateur avec le bouton de test ; aucune souscription physique n'a été créée pour cette recette.
 
 ## Configuration avant la recette
 
