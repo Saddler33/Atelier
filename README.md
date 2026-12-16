@@ -1,4 +1,4 @@
-# Atelier — Alpha 0.8
+# Atelier — Alpha 0.9
 
 **Application connectée :** https://atelier-mu-three.vercel.app
 
@@ -61,6 +61,10 @@ Les tests SQL de routage, cloisonnement, lecture et mise en file sont réussis. 
 ## Moyens de paiement — v0.8
 
 Tous les artisans peuvent sélectionner plusieurs moyens de paiement acceptés dans leur profil : espèces, chèque, carte bancaire et virement bancaire. Les fiches publiques des profils validés et publiés affichent uniquement les méthodes déclarées, avec un pictogramme et un libellé. Une sélection vide est affichée comme « Non renseignés ». Aucun paiement n’est encaissé par Atelier et aucune donnée bancaire n’est collectée par cette fonction. La migration 202612160008_atelier_payment_methods.sql est déjà appliquée. Les tests de sauvegarde, de visibilité et de droits d’accès ont réussi en SQL.
+
+## Interface mobile — v0.9
+
+Nouvel accueil responsive, identité vert profond / sauge / crème / doré, photographie issue de la maquette validée, navigation fixe et accessible (Accueil, Rendez-vous, Chantiers, Profil, Recherche). L'accueil présente les prochains rendez-vous et les compteurs d'activité réels, adaptés au rôle. Le prénom peut être renseigné dans Mon espace ; il est stocké comme métadonnée de personnalisation, jamais utilisé pour l'autorisation. Les fonctionnalités existantes et la démonstration financière sont conservées. Pas de messagerie ni de rappels préventifs fictifs. Tests de rendu JavaScript simulés sur trois états : visiteur, particulier, artisan ; recette visuelle réelle sur appareil à effectuer.
 
 ## Configuration avant la recette
 
