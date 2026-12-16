@@ -1,4 +1,4 @@
-# Atelier — Alpha 0.12
+# Atelier — Alpha 0.13
 
 **Application connectée :** https://atelier-mu-three.vercel.app
 
@@ -89,6 +89,18 @@ Indépendants des avis publics et accessibles aux trois formules. Bouton Signale
 Le signalement n'est jamais publié et n'est pas accessible au profil signalé par l'API. Seuls son auteur et les administrateurs autorisés le consultent. Les administrateurs reçoivent une notification, accèdent aux coordonnées privées et au contexte du chantier, enregistrent le suivi et le statut ; les notes internes sont protégées séparément. L'auteur reçoit une notification de changement de statut. Aucun signalement ne déclenche de sanction automatique. Une prise de contact peut nécessiter de révéler certains faits : ne pas promettre l'anonymat absolu. Pas de pièces justificatives jointes dans cette version, ni service d'urgence. Politique de conservation, droit de réponse et procédure contradictoire à formaliser avant commercialisation.
 
 La migration 202612160010_atelier_conduct_reports.sql est appliquée. Tests SQL transactionnels réussis : deux rôles, formule Classique, chantier facultatif, refus des profils/liaisons non autorisés, confidentialité, droits administrateurs, historique et notifications. Recette navigateur et réception push réelle à effectuer.
+
+## Accompagnement et règlements hors plateforme — v0.13
+
+Atelier ne collecte pas les paiements des chantiers, ne réalise pas de transaction bancaire et ne prélève pas de commission sur les travaux. L'abonnement reste le modèle économique (paiement des abonnements non connecté). Tous les artisans disposent d'un onglet Règlements par chantier : montant convenu TTC facultatif, règlements reçus (espèces, chèque, carte, virement), date et référence, solde calculé. Corrections motivées conservées avec horodatage, montants d'origine non modifiables et non supprimables. Pas de gestion des remboursements/avoirs. Avertissement de prudence sur le cumul des espèces au-delà de 1 000 EUR, et sur la dette totale connue dans l'interface : exceptions légales possibles, enregistrer fidèlement le règlement ne rend pas un paiement non conforme licite. Voir https://www.service-public.gouv.fr/particuliers/vosdroits/F10999.
+
+Les modes de facturation sont : pièce existante importée/référencée, gestion externe, ou facturation à venir ; le mode est demandé à la clôture dans l'interface. La création réglementaire de factures n'est pas encore implémentée. L'import de pièces reste soumis aux droits existants. Charte professionnelle versionnée (2026-12-v1), horodatée à l'acceptation ; requise lors de la création ou modification du profil artisan, y compris les profils existants lors de leur prochaine modification. Charte à faire valider juridiquement avant lancement. Nouvelle catégorie confidentielle : suspicion de travail dissimulé ou refus de justificatif obligatoire ; pas de sanction automatique.
+
+Le dashboard Premium affiche les règlements saisis TTC à leur date de réception et par moyen de paiement, séparés du CA facturé HT et des statuts de facture historiques. Aucun double comptage entre ces deux séries. L'export CSV privé (toutes formules) contient les données de chantier, factures, achats/temps, règlements et corrections, paramètres de facturation ; protection des cellules texte contre l'injection de formules. Export de gestion, pas un FEC réglementaire, ni un fichier DAC7. Pas de rapprochement bancaire, de migration fictive des anciens paiements, ni de déclaration fiscale automatique.
+
+**Avant commercialisation :** faire valider l'assujettissement DPI-DAC7 et les obligations d'information, de collecte, de conservation, de vérification et de déclaration de l'opérateur. L'absence d'encaissement par Atelier ne suffit pas à exclure DAC7, notamment si les contreparties sont connues ou raisonnablement connaissables. Voir BOFiP BOI-INT-AEA-30-10 et https://www.impots.gouv.fr/transfert-dinformations-en-application-des-dispositifs-dpi-dac7-plateformes-deconomie-collaborative. Prévoir le dispositif déclaratif si applicable ; la charte ne remplace ni les CGU/CGV ni cette analyse.
+
+Migration 202612160011_atelier_offplatform_receipts.sql appliquée. Tests SQL transactionnels réussis : charte, seuil espèces, corrections, droits d'accès, facturation externe, catégorie de signalement. Tests JavaScript des totaux et de l'échappement CSV réussis. Parcours réel navigateur et export dans Excel à vérifier.
 
 ## Configuration avant la recette
 
