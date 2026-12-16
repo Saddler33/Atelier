@@ -1,4 +1,4 @@
-# Atelier — Alpha 0.5
+# Atelier — Alpha 0.6
 
 **Application connectée :** https://atelier-mu-three.vercel.app
 
@@ -33,6 +33,20 @@ Les montants des factures émises ou payées déterminent le CA facturé ; les f
 Toutes les formules peuvent suivre les coûts et les montants facturés. Premium permet le stockage et le partage des documents commerciaux ; les factures fournisseurs peuvent être importées par tous. Un fichier transféré ne peut pas être remplacé ; le transfert peut être réessayé en cas d’échec. Retirer le partage révoque l’accès futur, pas les copies déjà téléchargées.
 
 La migration 202612160004_atelier_v05_job_folders.sql est déjà appliquée. Les tests SQL avec données temporaires ont vérifié les totaux et permissions, mais l’import réel de fichiers et le parcours multi-utilisateurs sur navigateur restent à tester.
+
+## Envoi de devis et factures par e-mail — v0.6
+
+Depuis un dossier, Premium peut préparer un e-mail pour un devis non annulé ou une facture client émise/payée disposant d'un fichier. Le nom du client et les références sont insérés dans le modèle ; l'adresse de destination est saisie et mémorisable par chantier. Deux modèles réutilisables (devis et facture) sont stockés sous RLS. Variables : {client}, {artisan}, {reference}, {chantier}, {montant}, {date}, {type}. Les factures fournisseurs ne sont jamais proposées pour cette fonction.
+
+Modes disponibles : téléchargement d'un fichier MIME .eml (destinataire, objet, texte et fichier original ; ouverture en brouillon selon la messagerie), partage natif du fichier et du texte si le navigateur le supporte (destinataire à renseigner dans la messagerie), ou mailto avec téléchargement du document à joindre manuellement. Aucun envoi automatique ni statut de délivrance. Les brouillons .eml contiennent des données personnelles et doivent être protégés comme les documents d'origine.
+
+### Option Gmail directe (code présent, non activé)
+
+Dans Google Cloud / Google Auth Platform, activer Gmail API, créer un client OAuth Web, déclarer l'origine JavaScript autorisée https://atelier-mu-three.vercel.app, configurer l'écran de consentement et les comptes de test, puis renseigner uniquement l'identifiant OAuth public dans mail-config.js. Ne jamais placer un secret OAuth ou un jeton dans le dépôt. La portée gmail.compose permet de créer des brouillons dans la boîte du compte Google explicitement autorisé ; respecter la procédure Google de vérification des scopes avant une diffusion publique. L'utilisateur doit encore ouvrir Gmail et envoyer le brouillon lui-même. Les jetons restent en mémoire, ne sont pas stockés dans Supabase et ne sont pas réutilisés. Outlook/IMAP/SMTP ne sont pas connectés par OAuth dans cette version.
+
+Docs Google : https://developers.google.com/workspace/gmail/api/guides/drafts et https://developers.google.com/workspace/gmail/api/quickstart/js.
+
+La migration 202612160005_atelier_v06_document_mail.sql est déjà appliquée. Les tests SQL et MIME sont réussis ; le comportement réel des logiciels de messagerie, le partage mobile et le parcours Gmail OAuth doivent être validés en navigateur.
 
 ## Configuration avant la recette
 
