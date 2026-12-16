@@ -1,4 +1,4 @@
-# Atelier — Alpha 0.10
+# Atelier — Alpha 0.11
 
 **Application connectée :** https://atelier-mu-three.vercel.app
 
@@ -73,6 +73,14 @@ Recherche : filtres métier/ville, raccourcis métiers, bascule liste/carte et a
 Le dashboard financier est connecté aux dossiers et accessible depuis l’accueil et le profil artisan. Classique conserve le suivi par chantier ; Essentiel affiche le CA facturé sur douze mois calendaires glissants (mois en cours et onze mois précédents) ; Premium ajoute jour, semaine, mois et depuis inscription, encaissements déclarés, coûts directs, marge et montants à encaisser. Les données sont lues via les politiques RLS existantes. Les totaux utilisent les dates des factures et coûts, pas les dates de paiement ; les devis, brouillons et dépenses déjà incluses dans les factures fournisseurs sont exclus conformément au modèle. Ce n’est pas une comptabilité exhaustive. Trafic, abonnements payés et coût d’acquisition ne sont pas encore mesurés. Aucun changement de schéma ni de droits RLS.
 
 Tests JavaScript : syntaxe, calculs sur données de test, bornes de périodes et heure d’été/hiver. La recette visuelle complète dans un navigateur et les parcours réels multi-utilisateurs restent à réaliser.
+
+## Avis clients et modération — v0.11
+
+Les avis sont accessibles aux particuliers connectés pour tous les profils validés/publiés, indépendamment de la formule. Expérience réelle déclarée, date et commentaire requis, une contribution par compte et artisan. Aucune affirmation de vérification systématique des expériences. Note sur cinq clés à molette ; affichage de la moyenne et du nombre d'avis publics.
+
+Tous les avis suivent le même délai de 48 heures ; les notes de 1 et 2 déclenchent une notification prioritaire à l'administration. L'administration peut contacter les deux parties (adresses privées via RPC réservée aux administrateurs), consigner une note, marquer un avis examiné et motiver un refus objectif. Elle ne modifie ni le texte ni la note. Les critiques légitimes sont publiées, même sans décision manuelle, à l'issue du délai commun (cron chaque minute). Un refus notifie l'auteur, qui peut consulter le motif. Signalement gratuit après connexion, sans retrait automatique. Les auteurs peuvent retirer leur propre avis. Visibilité publique limitée à trois ans, sans identifiant public de l'auteur ; durée de conservation des données internes et politique RGPD à finaliser avant commercialisation. Le contrôle n'est pas une analyse automatique du sentiment ni une vérification d'authenticité systématique.
+
+La migration 202612160009_atelier_reviews_moderation.sql est appliquée. Les tests transactionnels valident les trois formules, l'isolation des avis et coordonnées, le délai de publication commun, les notifications prioritaires, la moyenne incluant les avis négatifs, le refus motivé et le retrait. La réception push réelle et les parcours navigateur restent à vérifier.
 
 ## Configuration avant la recette
 
