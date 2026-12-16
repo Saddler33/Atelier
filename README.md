@@ -1,4 +1,4 @@
-# Atelier — Alpha 0.11
+# Atelier — Alpha 0.12
 
 **Application connectée :** https://atelier-mu-three.vercel.app
 
@@ -81,6 +81,14 @@ Les avis sont accessibles aux particuliers connectés pour tous les profils vali
 Tous les avis suivent le même délai de 48 heures ; les notes de 1 et 2 déclenchent une notification prioritaire à l'administration. L'administration peut contacter les deux parties (adresses privées via RPC réservée aux administrateurs), consigner une note, marquer un avis examiné et motiver un refus objectif. Elle ne modifie ni le texte ni la note. Les critiques légitimes sont publiées, même sans décision manuelle, à l'issue du délai commun (cron chaque minute). Un refus notifie l'auteur, qui peut consulter le motif. Signalement gratuit après connexion, sans retrait automatique. Les auteurs peuvent retirer leur propre avis. Visibilité publique limitée à trois ans, sans identifiant public de l'auteur ; durée de conservation des données internes et politique RGPD à finaliser avant commercialisation. Le contrôle n'est pas une analyse automatique du sentiment ni une vérification d'authenticité systématique.
 
 La migration 202612160009_atelier_reviews_moderation.sql est appliquée. Les tests transactionnels valident les trois formules, l'isolation des avis et coordonnées, le délai de publication commun, les notifications prioritaires, la moyenne incluant les avis négatifs, le refus motivé et le retrait. La réception push réelle et les parcours navigateur restent à vérifier.
+
+## Signalements de comportements — v0.12
+
+Indépendants des avis publics et accessibles aux trois formules. Bouton Signaler depuis l'espace utilisateur, une fiche publique, les demandes, rendez-vous et dossiers de chantier. Sélection du profil opposé, catégorie (12 choix dont Autre), description de 20 à 4000 caractères, chantier commun facultatif. Un artisan ne peut signaler que ses contacts Atelier (demande, rendez-vous ou chantier). Un particulier peut signaler un artisan publié/validé ou un ancien contact. La base vérifie les identités et l'association du chantier. Pas d'annuaire public des particuliers. Maximum cinq dépôts par 24 h et détection de doublons identiques.
+
+Le signalement n'est jamais publié et n'est pas accessible au profil signalé par l'API. Seuls son auteur et les administrateurs autorisés le consultent. Les administrateurs reçoivent une notification, accèdent aux coordonnées privées et au contexte du chantier, enregistrent le suivi et le statut ; les notes internes sont protégées séparément. L'auteur reçoit une notification de changement de statut. Aucun signalement ne déclenche de sanction automatique. Une prise de contact peut nécessiter de révéler certains faits : ne pas promettre l'anonymat absolu. Pas de pièces justificatives jointes dans cette version, ni service d'urgence. Politique de conservation, droit de réponse et procédure contradictoire à formaliser avant commercialisation.
+
+La migration 202612160010_atelier_conduct_reports.sql est appliquée. Tests SQL transactionnels réussis : deux rôles, formule Classique, chantier facultatif, refus des profils/liaisons non autorisés, confidentialité, droits administrateurs, historique et notifications. Recette navigateur et réception push réelle à effectuer.
 
 ## Configuration avant la recette
 
