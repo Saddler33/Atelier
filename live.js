@@ -1,5 +1,6 @@
 'use strict';
-const db=window.supabase.createClient('https://yatbdprxbgncdrgjxnip.supabase.co',"sb_publishable_drBoDUaeHKRCoZ-6WBArLQ_m1MSbgaX");
+const ATELIER_SUPABASE_URL='https://yatbdprxbgncdrgjxnip.supabase.co',ATELIER_SUPABASE_KEY="sb_publishable_drBoDUaeHKRCoZ-6WBArLQ_m1MSbgaX";
+const db=window.supabase.createClient(ATELIER_SUPABASE_URL,ATELIER_SUPABASE_KEY);
 const $=s=>document.querySelector(s), app=$('#app'), modal=$('#modal'), body=$('#modalbody');
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=x=>new Date(x).toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Paris'});
@@ -320,11 +321,11 @@ document.addEventListener('click',async e=>{let b=e.target.closest('button[data-
 async function credentialsPage(){let me=user.id,r=checked(await db.auth.getUser());if(page!=='credentials'||user?.id!==me||r.user?.id!==me)return;user=r.user;app.innerHTML=acctBanner('Connexion','Gérer vos identifiants')+acctGroup('Identifiants',[accountRow('mail','E-mail',user.email||'Non renseigné','data-credential="email"',user.email_confirmed_at?'Vérifié':'Non vérifié'),accountRow('lock','Mot de passe','••••••••••••','data-credential="password"')])}
 async function verifyCurrentPassword(password,me,email){
  if(!password||!email)throw Error('Saisissez votre mot de passe actuel.');
- const verifier=window.supabase.createClient(db.supabaseUrl,db.supabaseKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'atelier-password-check'}});
+ const verifier=window.supabase.createClient(ATELIER_SUPABASE_URL,ATELIER_SUPABASE_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'atelier-password-check'}});
  try{let result=await verifier.auth.signInWithPassword({email,password});if(result.error||result.data.user?.id!==me||!result.data.session)throw Error('Mot de passe actuel incorrect ou vérification indisponible.');}
  finally{await verifier.auth.signOut({scope:'local'}).catch(()=>{})}
  let current=checked(await db.auth.getUser()).user;
- if(current?.id!==me||user?.id!==me)throw Error('Votre session a changé. Reconnectez-vous.');
+ if(current?.id!==me||user?.id!==me||current.email!==email)throw Error('Votre session a changé. Reconnectez-vous.');
  let assurance=checked(await db.auth.mfa.getAuthenticatorAssuranceLevel());if(assurance.nextLevel==='aal2'&&assurance.currentLevel!=='aal2')throw Error('Vérification à deux facteurs requise. Reconnectez-vous.');
  return current;
 }
