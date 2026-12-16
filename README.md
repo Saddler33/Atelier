@@ -1,4 +1,4 @@
-# Atelier — Alpha 0.9
+# Atelier — Alpha 0.10
 
 **Application connectée :** https://atelier-mu-three.vercel.app
 
@@ -65,6 +65,14 @@ Tous les artisans peuvent sélectionner plusieurs moyens de paiement acceptés d
 ## Interface mobile — v0.9
 
 Nouvel accueil responsive, identité vert profond / sauge / crème / doré, photographie issue de la maquette validée, navigation fixe et accessible (Accueil, Rendez-vous, Chantiers, Profil, Recherche). L'accueil présente les prochains rendez-vous et les compteurs d'activité réels, adaptés au rôle. Le prénom peut être renseigné dans Mon espace ; il est stocké comme métadonnée de personnalisation, jamais utilisé pour l'autorisation. Les fonctionnalités existantes et la démonstration financière sont conservées. Pas de messagerie ni de rappels préventifs fictifs. Tests de rendu JavaScript simulés sur trois états : visiteur, particulier, artisan ; recette visuelle réelle sur appareil à effectuer.
+
+## Harmonisation des écrans — v0.10
+
+Recherche : filtres métier/ville, raccourcis métiers, bascule liste/carte et accès à une fiche professionnelle détaillée avec coordonnées et paiements déclarés. Agenda : navigation hebdomadaire, sélection d’une journée, choix des dates et créneaux dans le formulaire de réservation ; heures de Paris. Dossiers : onglets Vue d’ensemble, Devis & factures, Achats & temps, avec séparation des informations privées inchangée.
+
+Le dashboard financier est connecté aux dossiers et accessible depuis l’accueil et le profil artisan. Classique conserve le suivi par chantier ; Essentiel affiche le CA facturé sur douze mois calendaires glissants (mois en cours et onze mois précédents) ; Premium ajoute jour, semaine, mois et depuis inscription, encaissements déclarés, coûts directs, marge et montants à encaisser. Les données sont lues via les politiques RLS existantes. Les totaux utilisent les dates des factures et coûts, pas les dates de paiement ; les devis, brouillons et dépenses déjà incluses dans les factures fournisseurs sont exclus conformément au modèle. Ce n’est pas une comptabilité exhaustive. Trafic, abonnements payés et coût d’acquisition ne sont pas encore mesurés. Aucun changement de schéma ni de droits RLS.
+
+Tests JavaScript : syntaxe, calculs sur données de test, bornes de périodes et heure d’été/hiver. La recette visuelle complète dans un navigateur et les parcours réels multi-utilisateurs restent à réaliser.
 
 ## Configuration avant la recette
 
