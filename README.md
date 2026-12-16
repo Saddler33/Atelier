@@ -1,4 +1,4 @@
-# Atelier — Alpha 0.7
+# Atelier — Alpha 0.8
 
 **Application connectée :** https://atelier-mu-three.vercel.app
 
@@ -57,6 +57,10 @@ Push Web : installer Atelier sur l'écran d'accueil sur iOS/iPadOS 16.4 ou ulté
 Infrastructure : manifest, service worker, RLS sur les notifications et abonnements push, file privée de livraison, Edge Function atelier-push-worker (npm:web-push@3.6.7), clés VAPID stockées via Vault, appels pg_net avec défis à usage unique et tâche cron de réessai chaque minute. Les abonnements expirés sont supprimés. Les messages utilisent un identifiant de notification pour limiter les doublons. Ne pas exposer les clés privées ou jetons de travail. Les migrations v0.7 et v0.7 disposable challenge sont déjà appliquées sur Atelier.
 
 Les tests SQL de routage, cloisonnement, lecture et mise en file sont réussis. Une réception réelle sur téléphone doit être validée par l'utilisateur avec le bouton de test ; aucune souscription physique n'a été créée pour cette recette.
+
+## Moyens de paiement — v0.8
+
+Tous les artisans peuvent sélectionner plusieurs moyens de paiement acceptés dans leur profil : espèces, chèque, carte bancaire et virement bancaire. Les fiches publiques des profils validés et publiés affichent uniquement les méthodes déclarées, avec un pictogramme et un libellé. Une sélection vide est affichée comme « Non renseignés ». Aucun paiement n’est encaissé par Atelier et aucune donnée bancaire n’est collectée par cette fonction. La migration 202612160008_atelier_payment_methods.sql est déjà appliquée. Les tests de sauvegarde, de visibilité et de droits d’accès ont réussi en SQL.
 
 ## Configuration avant la recette
 
